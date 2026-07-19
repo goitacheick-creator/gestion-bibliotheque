@@ -1,0 +1,81 @@
+<section class="page-container">
+
+  <header class="page-header">
+    <div>
+      <h1>Gestion de bibliothèque</h1>
+      <p>Liste des livres enregistrés</p>
+    </div>
+
+    <div class="header-actions">
+
+      <span class="current-user">
+        Connecté : <strong>{{ username }}</strong>
+      </span>
+
+      <button
+        type="button"
+        (click)="loadBooks()"
+      >
+        Actualiser
+      </button>
+
+      <button
+        class="logout-button"
+        type="button"
+        (click)="logout()"
+      >
+        Déconnexion
+      </button>
+
+    </div>
+  </header>
+
+  @if (loading) {
+  <p class="information">
+    Chargement des livres...
+  </p>
+  }
+
+  @if (!loading && errorMessage) {
+  <p class="error-message">
+    {{ errorMessage }}
+  </p>
+  }
+
+  @if (!loading && !errorMessage && books.length === 0) {
+  <p class="information">
+    Aucun livre enregistré.
+  </p>
+  }
+
+  @if (!loading && !errorMessage && books.length > 0) {
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Titre</th>
+      <th>Auteur</th>
+      <th>ISBN</th>
+      <th>Année</th>
+      <th>Disponibilité</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @for (book of books; track book.id) {
+    <tr>
+      <td>{{ book.id }}</td>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.isbn }}</td>
+      <td>{{ book.publicationYear }}</td>
+      <td>
+        {{ book.available ? 'Disponible' : 'Indisponible' }}
+      </td>
+    </tr>
+    }
+    </tbody>
+  </table>
+  }
+
+</section>

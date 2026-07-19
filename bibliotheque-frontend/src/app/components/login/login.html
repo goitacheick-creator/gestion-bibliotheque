@@ -1,0 +1,91 @@
+<div class="login-page">
+
+  <section class="login-card">
+
+    <div class="logo">
+      📚
+    </div>
+
+    <h1>Gestion de bibliothèque</h1>
+
+    <p class="subtitle">
+      Connectez-vous pour accéder à l'application
+    </p>
+
+    <form
+      #loginForm="ngForm"
+      (ngSubmit)="submit()"
+    >
+
+      <div class="field">
+        <label for="username">
+          Nom d'utilisateur
+        </label>
+
+        <input
+          id="username"
+          name="username"
+          type="text"
+          required
+          autocomplete="username"
+          [(ngModel)]="credentials.username"
+          placeholder="Ex : admin"
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">
+          Mot de passe
+        </label>
+
+        <div class="password-field">
+          <input
+            id="password"
+            name="password"
+            [type]="showPassword ? 'text' : 'password'"
+            required
+            autocomplete="current-password"
+            [(ngModel)]="credentials.password"
+            placeholder="Votre mot de passe"
+          >
+
+          <button
+            class="show-password"
+            type="button"
+            (click)="togglePassword()"
+            aria-label="Afficher ou masquer le mot de passe"
+          >
+            {{ showPassword ? 'Masquer' : 'Afficher' }}
+          </button>
+        </div>
+      </div>
+
+      @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+      }
+
+      <button
+        class="login-button"
+        type="submit"
+        [disabled]="loading || loginForm.invalid"
+      >
+        @if (loading) {
+        Connexion en cours...
+        } @else {
+        Se connecter
+        }
+      </button>
+
+    </form>
+
+    <div class="test-account">
+      <strong>Compte par défaut </strong>
+      <span>Utilisateur : admin</span>
+      <span>Mot de passe : Admin&#64;2026</span>
+    </div>
+
+  </section>
+
+</div>
